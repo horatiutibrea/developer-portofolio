@@ -71,7 +71,7 @@ export const ContactPage = () => {
   return (
     <PageTransition>
       <PageContainer>
-        <Box component="header" sx={{ py: { xs: 6, md: 10 } }}>
+        <Box component="header" sx={{ pt: { xs: 4, md: 6 }, pb: { xs: 2, md: 3 } }}>
           <SectionTitle eyebrow={t('contact.eyebrow')} title={t('contact.title')} description={t('contact.description')} />
         </Box>
         <Box
@@ -82,24 +82,9 @@ export const ContactPage = () => {
             alignItems: 'start',
           }}
         >
-          <Stack spacing={2.5} sx={{ pt: { lg: 2 } }}>
-            <Box
-              sx={{
-                width: 52,
-                height: 52,
-                borderRadius: 3,
-                display: 'grid',
-                placeItems: 'center',
-                bgcolor: 'primary.main',
-                color: 'primary.contrastText',
-              }}
-            >
-              <Icon>alternate_email</Icon>
-            </Box>
-            <Box>
-              <SectionTitle title={t('contact.sideTitle')} description={t('contact.sideDescription')} />
-            </Box>
-          </Stack>
+          <Box sx={{ pt: { lg: 1 }, borderTop: { lg: '1px solid' }, borderColor: 'divider' }}>
+            <SectionTitle title={t('contact.sideTitle')} description={t('contact.sideDescription')} />
+          </Box>
           <Paper component="form" noValidate onSubmit={handleSubmit} sx={{ p: { xs: 3, sm: 4, md: 5 } }}>
             <Stack spacing={2.5}>
               {submitState === 'success' && <Alert severity="success">{t('contact.success')}</Alert>}

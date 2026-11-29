@@ -1,8 +1,8 @@
-import { Box, Chip, CircularProgress, Icon, Paper, Stack, SxProps, Theme, Typography, useMediaQuery } from '@mui/material';
-import { MouseEvent, ReactNode, useEffect, useRef, useState } from 'react';
+import { Box, Chip, CircularProgress, Icon, Paper, Stack, Typography } from '@mui/material';
+import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-export const PageContainer = ({ children }: { children: ReactNode }) => <Box sx={{ width: '100%', maxWidth: 1220, mx: 'auto' }}>{children}</Box>;
+export const PageContainer = ({ children }: { children: ReactNode }) => <Box sx={{ width: '100%', minWidth: 0 }}>{children}</Box>;
 
 export const PageTransition = ({ children }: { children: ReactNode }) => (
   <Box sx={{ animation: 'page-in 420ms ease both', '@media (prefers-reduced-motion: reduce)': { animation: 'none' } }}>{children}</Box>
@@ -19,13 +19,13 @@ export const SectionTitle = ({
   description?: string;
   align?: 'left' | 'center';
 }) => (
-  <Stack spacing={1.25} sx={{ maxWidth: 720, mx: align === 'center' ? 'auto' : 0, textAlign: align, mb: { xs: 4, md: 5 } }}>
+  <Stack spacing={1.25} sx={{ maxWidth: 640, mx: align === 'center' ? 'auto' : 0, textAlign: align, mb: { xs: 3, md: 4 } }}>
     {eyebrow && (
-      <Typography variant="overline" color="primary" sx={{ fontWeight: 850, letterSpacing: '.16em' }}>
+      <Typography variant="overline" color="text.secondary" sx={{ fontWeight: 600, letterSpacing: '.08em' }}>
         {eyebrow}
       </Typography>
     )}
-    <Typography component="h2" variant="h3" sx={{ fontWeight: 850, letterSpacing: '-.05em', fontSize: { xs: '2rem', md: '2.8rem' } }}>
+    <Typography component="h2" variant="h3" sx={{ fontWeight: 500, fontSize: { xs: '2rem', md: '2.5rem' }, lineHeight: 1.15 }}>
       {title}
     </Typography>
     {description && (
@@ -36,64 +36,7 @@ export const SectionTitle = ({
   </Stack>
 );
 
-export const Reveal = ({ children, delay = 0 }: { children: ReactNode; delay?: number }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return undefined;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        setVisible(true);
-        observer.disconnect();
-      },
-      { threshold: 0.18 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <Box
-      ref={ref}
-      sx={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'none' : 'translateY(18px)',
-        transition: `opacity 620ms ease ${delay}ms, transform 620ms ease ${delay}ms`,
-        '@media (prefers-reduced-motion: reduce)': { opacity: 1, transform: 'none', transition: 'none' },
-      }}
-    >
-      {children}
-    </Box>
-  );
-};
-
-export const TiltFrame = ({ children, sx }: { children: ReactNode; sx?: SxProps<Theme> }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
-
-  const reset = () => {
-    if (ref.current) ref.current.style.transform = '';
-  };
-
-  const coarsePointer = useMediaQuery('(pointer: coarse)');
-
-  const onMove = (event: MouseEvent<HTMLDivElement>) => {
-    if (reducedMotion || coarsePointer || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    ref.current.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg)`;
-  };
-
-  return (
-    <Box ref={ref} onMouseMove={onMove} onMouseLeave={reset} sx={{ transition: 'transform 180ms ease', transformStyle: 'preserve-3d' }}>
-      <Box sx={sx}>{children}</Box>
-    </Box>
-  );
-};
+export const Reveal = ({ children }: { children: ReactNode; delay?: number }) => <Box>{children}</Box>;
 
 export const TechChip = ({ label, onClick, selected }: { label: string; onClick?: () => void; selected?: boolean }) => (
   <Chip
@@ -103,10 +46,6 @@ export const TechChip = ({ label, onClick, selected }: { label: string; onClick?
     color={selected ? 'primary' : 'default'}
     variant={selected ? 'filled' : 'outlined'}
     onClick={onClick}
-    sx={{
-      transition: 'transform 160ms ease, box-shadow 160ms ease',
-      ...(onClick && { '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 8px 18px rgba(79,70,229,.18)' } }),
-    }}
   />
 );
 

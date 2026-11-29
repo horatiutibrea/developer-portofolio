@@ -34,12 +34,12 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
             component="main"
             sx={{
               flex: 1,
-              pt: { xs: '96px', md: '116px' },
-              px: { xs: 2.5, sm: 4, lg: 6 },
-              pb: { xs: 8, md: 12 },
+              pt: { xs: 4, md: 7 },
+              px: { xs: 2.5, sm: 4 },
+              pb: { xs: 6, md: 8 },
               width: '100%',
               minWidth: 0,
-              maxWidth: 1480,
+              maxWidth: 1080,
               mx: 'auto',
               overflowX: 'clip',
             }}

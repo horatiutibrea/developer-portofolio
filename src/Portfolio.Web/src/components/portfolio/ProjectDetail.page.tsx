@@ -29,16 +29,16 @@ export const ProjectDetailPage = () => {
   return (
     <PageTransition>
       <PageContainer>
-        <Box component="article" sx={{ py: { xs: 6, md: 10 }, maxWidth: 900 }}>
-          <Button color="inherit" startIcon={<Icon>arrow_back</Icon>} onClick={() => navigate(PathEnum.Projects)} sx={{ mb: 5 }}>
+        <Box component="article" sx={{ py: { xs: 4, md: 6 }, maxWidth: 720 }}>
+          <Button color="inherit" startIcon={<Icon>arrow_back</Icon>} onClick={() => navigate(PathEnum.Projects)} sx={{ mb: 4 }}>
             {t('projects.back')}
           </Button>
           {project.isFeatured && (
-            <Typography variant="overline" color="primary" sx={{ fontWeight: 850, letterSpacing: '.16em' }}>
+            <Typography variant="overline" color="text.secondary" sx={{ fontWeight: 600, letterSpacing: '.08em' }}>
               {t('projects.featured')}
             </Typography>
           )}
-          <Typography component="h1" sx={{ fontSize: { xs: '2.8rem', md: '4.5rem' }, fontWeight: 900, letterSpacing: '-.06em', lineHeight: 1.05, my: 2 }}>
+          <Typography component="h1" sx={{ fontSize: { xs: '2.4rem', md: '3.2rem' }, fontWeight: 500, lineHeight: 1.1, my: 1.5 }}>
             {project.title}
           </Typography>
           <Stack spacing={2} sx={{ mb: 4 }}>

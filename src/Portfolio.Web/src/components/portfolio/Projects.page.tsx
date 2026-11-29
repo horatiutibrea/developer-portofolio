@@ -25,7 +25,7 @@ export const ProjectsPage = () => {
   return (
     <PageTransition>
       <PageContainer>
-        <Box component="header" sx={{ py: { xs: 6, md: 10 } }}>
+        <Box component="header" sx={{ pt: { xs: 4, md: 6 }, pb: { xs: 3, md: 4 } }}>
           <SectionTitle eyebrow={t('projects.eyebrow')} title={t('projects.title')} description={t('projects.description')} />
           <Stack direction="row" role="group" aria-label={t('projects.filterLabel')} sx={{ flexWrap: 'wrap', gap: 1.25 }}>
             <TechChip label={t('projects.filterAll')} selected={!activeTechnology} onClick={() => selectTechnology(null)} />
@@ -50,7 +50,7 @@ export const ProjectsPage = () => {
         ) : (
           <Box
             component="section"
-            sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))', xl: 'repeat(3, minmax(0, 1fr))' }, gap: 3 }}
+            sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' }, gap: 2 }}
           >
             {visibleProjects.map((project) => (
               <ProjectCard key={project.slug} project={project} />
