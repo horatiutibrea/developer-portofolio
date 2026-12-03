@@ -19,7 +19,7 @@ const publicLinks = [
 
 const adminRoles = [UserRoleEnum.Superadmin, UserRoleEnum.Admin];
 
-const frameSx = { width: '100%', maxWidth: 1080, mx: 'auto', px: { xs: 2.5, sm: 4 }, minWidth: 0 };
+const frameSx = { width: '100%', maxWidth: 1180, mx: 'auto', px: { xs: 2.5, sm: 4 }, minWidth: 0 };
 
 export const AppBar = () => {
   const { t } = useTranslation();
@@ -46,12 +46,13 @@ export const AppBar = () => {
         zIndex: 1200,
         width: '100%',
         maxWidth: '100%',
-        bgcolor: 'background.default',
+        bgcolor: (theme) => (theme.palette.mode === 'dark' ? 'rgba(7,13,24,.84)' : 'rgba(244,247,251,.88)'),
+        backdropFilter: 'blur(16px)',
         borderBottom: '1px solid',
         borderColor: 'divider',
       }}
     >
-      <Stack direction="row" sx={{ ...frameSx, minHeight: 64, alignItems: 'center', gap: 1 }}>
+      <Stack direction="row" sx={{ ...frameSx, minHeight: 68, alignItems: 'center', gap: 1 }}>
         <Box
           component="button"
           type="button"
@@ -86,6 +87,7 @@ export const AppBar = () => {
                 borderBottom: '1px solid',
                 borderColor: isActive(link.path) ? 'primary.main' : 'transparent',
                 borderRadius: 0,
+                transition: 'color 180ms ease, border-color 180ms ease',
               }}
             >
               {t(link.key)}

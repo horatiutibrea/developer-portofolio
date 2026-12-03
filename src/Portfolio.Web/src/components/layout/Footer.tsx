@@ -15,7 +15,7 @@ export const Footer = () => {
   const navigate = useNavigate();
 
   return (
-    <Box component="footer" sx={{ width: '100%', maxWidth: 1080, mx: 'auto', px: { xs: 2.5, sm: 4 }, pb: 4, minWidth: 0 }}>
+    <Box component="footer" sx={{ width: '100%', maxWidth: 1180, mx: 'auto', px: { xs: 2.5, sm: 4 }, pb: 4, minWidth: 0 }}>
       <Stack
         direction={{ xs: 'column', sm: 'row' }}
         spacing={2}

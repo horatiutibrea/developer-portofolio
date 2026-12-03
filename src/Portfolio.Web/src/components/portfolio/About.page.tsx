@@ -1,4 +1,4 @@
-import { Box, Stack, Typography } from '@mui/material';
+import { Box, Paper, Stack, Typography } from '@mui/material';
 import { PathEnum } from '@types';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
@@ -26,23 +26,32 @@ export const AboutPage = () => {
             sx={{
               display: 'grid',
               gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' },
+              gap: 2,
               mb: { xs: 6, md: 8 },
-              borderTop: '1px solid',
-              borderColor: 'divider',
             }}
           >
             {[
               [t('about.buildTitle'), t('about.buildDescription')],
               [t('about.workTitle'), t('about.workDescription')],
             ].map(([title, description]) => (
-              <Box key={title} sx={{ py: 3, pr: { md: 4 }, minWidth: 0 }}>
+              <Paper
+                key={title}
+                sx={{
+                  p: { xs: 2.5, md: 3 },
+                  minWidth: 0,
+                  borderTop: '3px solid',
+                  borderTopColor: 'primary.main',
+                  transition: 'transform 200ms ease',
+                  '&:hover': { transform: 'translateY(-3px)' },
+                }}
+              >
                 <Typography variant="h5" sx={{ mb: 1.25, fontSize: '1.45rem' }}>
                   {title}
                 </Typography>
                 <Typography color="text.secondary" sx={{ lineHeight: 1.75 }}>
                   {description}
                 </Typography>
-              </Box>
+              </Paper>
             ))}
           </Box>
         </Reveal>

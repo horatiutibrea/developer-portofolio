@@ -1,7 +1,7 @@
 import { Box, Button, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
-import { EmptyState, PageContainer, PageTransition, SectionTitle, TechChip } from './PortfolioCommon';
+import { EmptyState, PageContainer, PageTransition, Reveal, SectionTitle, TechChip } from './PortfolioCommon';
 import { usePageMetadata } from './usePageMetadata';
 import { ProjectCard } from './ProjectCard';
 import { usePublishedPortfolio } from './usePublishedPortfolio';
@@ -52,8 +52,10 @@ export const ProjectsPage = () => {
             component="section"
             sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' }, gap: 2 }}
           >
-            {visibleProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+            {visibleProjects.map((project, index) => (
+              <Reveal key={project.slug} delay={Math.min(index, 6) * 70}>
+                <ProjectCard project={project} />
+              </Reveal>
             ))}
           </Box>
         )}

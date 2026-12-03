@@ -7,38 +7,40 @@ const sans = '"Source Sans 3", "Segoe UI", sans-serif';
 export const useCustomTheme = () => {
   const themeMode = useRootSelector((state) => state.app.theme.themeMode);
   const isDark = themeMode === 'dark';
-  const ink = isDark ? '#f3eee6' : '#1c1916';
-  const paper = isDark ? '#1c1916' : '#f3efe6';
-  const primary = isDark ? '#e4b197' : '#8c3b2a';
+  const ink = isDark ? '#e9eef6' : '#0c1628';
+  const paper = isDark ? '#070d18' : '#f4f7fb';
+  const primary = isDark ? '#0196ea' : '#0178c4';
+  const copper = isDark ? '#d98a4e' : '#b5642c';
 
   return createTheme({
     palette: {
       mode: themeMode,
       primary: {
         main: primary,
-        light: isDark ? '#f0d2c2' : '#a85a46',
-        dark: isDark ? '#c4846a' : '#6d2c1f',
-        contrastText: isDark ? '#1c1916' : '#faf7f1',
+        light: isDark ? '#7fb9e6' : '#18a6f5',
+        dark: isDark ? '#0178c4' : '#015a94',
+        contrastText: '#ffffff',
       },
       secondary: {
-        main: isDark ? '#c4b8aa' : '#5c564c',
-        light: isDark ? '#e6ddd2' : '#8a8278',
-        dark: isDark ? '#8d8276' : '#3d3832',
+        main: copper,
+        light: isDark ? '#e0a36f' : '#d98a4e',
+        dark: isDark ? '#b5642c' : '#8d4a1c',
+        contrastText: isDark ? '#070d18' : '#ffffff',
       },
       background: {
         default: paper,
-        paper: isDark ? '#26221e' : '#faf7f1',
+        paper: isDark ? '#0e1829' : '#ffffff',
       },
       text: {
         primary: ink,
-        secondary: isDark ? '#c4b8aa' : '#5c564c',
+        secondary: isDark ? '#9aabc4' : '#4a5d78',
       },
-      divider: alpha(ink, isDark ? 0.16 : 0.14),
-      success: { main: isDark ? '#8faf86' : '#3f6b45' },
-      warning: { main: '#a16207' },
-      error: { main: '#9f2d2d' },
+      divider: isDark ? '#1f3150' : alpha('#0c1628', 0.12),
+      success: { main: '#3fb67a' },
+      warning: { main: '#ffc533' },
+      error: { main: '#e8607a' },
     },
-    shape: { borderRadius: 2 },
+    shape: { borderRadius: 14 },
     typography: {
       fontFamily: sans,
       h1: { fontFamily: serif, fontWeight: 500, letterSpacing: '-0.02em' },
@@ -49,36 +51,49 @@ export const useCustomTheme = () => {
       h6: { fontFamily: serif, fontWeight: 500 },
       button: { fontFamily: sans, fontWeight: 600, letterSpacing: 0, textTransform: 'none' },
     },
-    shadows: ['none', ...Array(24).fill('none')] as ReturnType<typeof createTheme>['shadows'],
+    shadows: [
+      'none',
+      isDark ? '0 1px 2px rgba(0,0,0,.4)' : '0 1px 2px rgba(12,22,40,.06)',
+      isDark ? '0 12px 32px rgba(0,0,0,.45)' : '0 12px 32px rgba(12,22,40,.08)',
+      ...Array(22).fill(isDark ? '0 18px 44px rgba(0,0,0,.5)' : '0 18px 44px rgba(12,22,40,.1)'),
+    ] as ReturnType<typeof createTheme>['shadows'],
     components: {
       MuiCssBaseline: {
         styleOverrides: {
           body: {
             backgroundColor: paper,
-            backgroundImage: 'none',
+            backgroundImage: [
+              isDark
+                ? 'radial-gradient(ellipse 48% 36% at 100% -10%, rgba(1,150,234,.22), transparent 62%)'
+                : 'radial-gradient(ellipse 48% 36% at 100% -10%, rgba(1,150,234,.16), transparent 60%)',
+              isDark
+                ? 'radial-gradient(ellipse 34% 28% at -8% 8%, rgba(217,138,78,.16), transparent 58%)'
+                : 'radial-gradient(ellipse 34% 28% at -8% 8%, rgba(217,138,78,.14), transparent 58%)',
+            ].join(', '),
           },
-          '*::selection': { backgroundColor: alpha(primary, 0.22) },
-          '.MuiDataGrid-root': { borderRadius: '2px !important', borderColor: `${alpha(ink, 0.16)} !important` },
-          '.MuiDataGrid-columnHeaders': { backgroundColor: isDark ? alpha('#f3eee6', 0.04) : '#efeae1' },
+          '*::selection': { backgroundColor: alpha(primary, 0.28) },
+          '.MuiDataGrid-root': { borderRadius: '12px !important', borderColor: `${isDark ? '#1f3150' : alpha(ink, 0.14)} !important` },
+          '.MuiDataGrid-columnHeaders': { backgroundColor: isDark ? '#13223a' : '#e8eef6' },
         },
       },
       MuiButton: {
         defaultProps: { disableElevation: true },
         styleOverrides: {
-          root: { minHeight: 36, borderRadius: 2, paddingInline: 14, textTransform: 'none' },
-          contained: { boxShadow: 'none' },
+          root: { minHeight: 40, borderRadius: 12, paddingInline: 16, textTransform: 'none' },
+          contained: { boxShadow: '0 8px 18px rgba(1,150,234,.28)' },
         },
       },
-      MuiIconButton: { styleOverrides: { root: { borderRadius: 2 } } },
-      MuiPaper: { styleOverrides: { root: { backgroundImage: 'none', borderRadius: 2 } } },
+      MuiIconButton: { styleOverrides: { root: { borderRadius: 12 } } },
+      MuiPaper: { styleOverrides: { root: { backgroundImage: 'none', borderRadius: 16 } } },
       MuiCard: {
         defaultProps: { elevation: 0 },
         styleOverrides: {
           root: {
             border: '1px solid',
-            borderColor: alpha(ink, isDark ? 0.16 : 0.14),
-            borderRadius: 2,
-            boxShadow: 'none',
+            borderColor: isDark ? '#1f3150' : alpha(ink, 0.12),
+            borderRadius: 16,
+            backgroundColor: isDark ? '#0e1829' : '#ffffff',
+            boxShadow: isDark ? 'none' : '0 10px 28px rgba(12,22,40,.06)',
           },
         },
       },
@@ -87,14 +102,14 @@ export const useCustomTheme = () => {
       MuiOutlinedInput: {
         styleOverrides: {
           root: {
-            borderRadius: 2,
-            backgroundColor: isDark ? alpha('#f3eee6', 0.03) : '#faf7f1',
+            borderRadius: 12,
+            backgroundColor: isDark ? '#13223a' : '#ffffff',
           },
         },
       },
-      MuiChip: { styleOverrides: { root: { borderRadius: 2, fontWeight: 500 } } },
+      MuiChip: { styleOverrides: { root: { borderRadius: 999, fontWeight: 600 } } },
       MuiTooltip: { styleOverrides: { tooltip: { borderRadius: 2, fontSize: '0.75rem', padding: '7px 10px' } } },
-      MuiTableCell: { styleOverrides: { head: { fontWeight: 600, backgroundColor: isDark ? alpha('#f3eee6', 0.04) : '#efeae1' } } },
+      MuiTableCell: { styleOverrides: { head: { fontWeight: 600, backgroundColor: isDark ? '#13223a' : '#e8eef6' } } },
     },
   });
 };

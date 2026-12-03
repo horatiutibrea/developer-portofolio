@@ -1,5 +1,5 @@
 import { Box, Chip, CircularProgress, Icon, Paper, Stack, Typography } from '@mui/material';
-import { ReactNode } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 export const PageContainer = ({ children }: { children: ReactNode }) => <Box sx={{ width: '100%', minWidth: 0 }}>{children}</Box>;
@@ -21,11 +21,11 @@ export const SectionTitle = ({
 }) => (
   <Stack spacing={1.25} sx={{ maxWidth: 640, mx: align === 'center' ? 'auto' : 0, textAlign: align, mb: { xs: 3, md: 4 } }}>
     {eyebrow && (
-      <Typography variant="overline" color="text.secondary" sx={{ fontWeight: 600, letterSpacing: '.08em' }}>
+      <Typography variant="overline" color="primary" sx={{ fontWeight: 700, letterSpacing: '.12em' }}>
         {eyebrow}
       </Typography>
     )}
-    <Typography component="h2" variant="h3" sx={{ fontWeight: 500, fontSize: { xs: '2rem', md: '2.5rem' }, lineHeight: 1.15 }}>
+    <Typography component="h2" variant="h3" sx={{ fontWeight: 500, fontSize: { xs: '2.15rem', md: '2.8rem' }, lineHeight: 1.12 }}>
       {title}
     </Typography>
     {description && (
@@ -36,7 +36,41 @@ export const SectionTitle = ({
   </Stack>
 );
 
-export const Reveal = ({ children }: { children: ReactNode; delay?: number }) => <Box>{children}</Box>;
+export const Reveal = ({ children, delay = 0, component = 'div' }: { children: ReactNode; delay?: number; component?: 'div' | 'li' }) => {
+  const ref = useRef<HTMLElement>(null);
+  const [shown, setShown] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShown(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.16, rootMargin: '0px 0px -8% 0px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <Box
+      component={component}
+      ref={ref}
+      sx={{
+        opacity: shown ? 1 : 0,
+        transform: shown ? 'none' : 'translateY(14px)',
+        transition: `opacity 700ms ease ${delay}ms, transform 700ms cubic-bezier(.2,.7,.2,1) ${delay}ms`,
+        '@media (prefers-reduced-motion: reduce)': { opacity: 1, transform: 'none', transition: 'none' },
+      }}
+    >
+      {children}
+    </Box>
+  );
+};
 
 export const TechChip = ({ label, onClick, selected }: { label: string; onClick?: () => void; selected?: boolean }) => (
   <Chip
@@ -46,6 +80,7 @@ export const TechChip = ({ label, onClick, selected }: { label: string; onClick?
     color={selected ? 'primary' : 'default'}
     variant={selected ? 'filled' : 'outlined'}
     onClick={onClick}
+    sx={{ transition: 'transform 180ms ease, border-color 180ms ease', '&:hover': { transform: 'translateY(-2px)' } }}
   />
 );
 

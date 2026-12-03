@@ -39,7 +39,7 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
               pb: { xs: 6, md: 8 },
               width: '100%',
               minWidth: 0,
-              maxWidth: 1080,
+              maxWidth: 1180,
               mx: 'auto',
               overflowX: 'clip',
             }}
