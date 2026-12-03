@@ -84,10 +84,12 @@ export const HomePage = () => {
             </Typography>
             <Typography
               component="h1"
+              variant="h1"
               sx={{
-                fontSize: { xs: '3.3rem', md: '5rem' },
-                fontWeight: 500,
-                lineHeight: 0.96,
+                fontSize: { xs: '2.8rem', md: '4.4rem' },
+                fontWeight: 600,
+                letterSpacing: '-0.04em',
+                lineHeight: 1.08,
                 maxWidth: 680,
                 animation: 'rise 700ms cubic-bezier(.2,.7,.2,1) 80ms both',
               }}
@@ -143,7 +145,7 @@ export const HomePage = () => {
               <Stack component="ul" spacing={1.75} sx={{ listStyle: 'none', p: 0, m: 0, mt: 1.5 }}>
                 {experiences.slice(0, 3).map((experience) => (
                   <Box component="li" key={`${experience.company}-${experience.startDate}`} sx={{ minWidth: 0 }}>
-                    <Typography sx={{ fontFamily: '"Newsreader", Georgia, serif', fontSize: '1.12rem', lineHeight: 1.3, color: '#e9eef6' }}>
+                    <Typography sx={{ fontFamily: '"Sora", "Segoe UI", sans-serif', fontWeight: 600, fontSize: '1.02rem', lineHeight: 1.3, color: '#e9eef6' }}>
                       {experience.position}
                     </Typography>
                     <Typography variant="body2" sx={{ color: 'rgba(233,238,246,.72)', overflowWrap: 'anywhere' }}>

@@ -39,10 +39,8 @@ export const usePublishedPortfolio = () => {
         const publishedExperiences = experienceItems.map(toExperience);
         const apiHasWrittenExperience = publishedExperiences.some((item) => (item.description ?? '').trim().length > 0);
         setExperiences(apiHasWrittenExperience ? publishedExperiences : staticExperiences);
-        const published = projectItems.map(toProject);
-        const publishedSlugs = new Set(published.map((project) => project.slug));
-        setProjects([...published, ...staticProjects.filter((project) => !publishedSlugs.has(project.slug))]);
-        setTechnologies(technologyItems.map((item) => item.name));
+        setProjects(projectItems.map(toProject));
+        setTechnologies(technologyItems.length > 0 ? technologyItems.map((item) => item.name) : staticTechnologies);
       })
       .catch(() => undefined)
       .finally(() => {

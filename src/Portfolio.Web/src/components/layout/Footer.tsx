@@ -2,6 +2,7 @@ import { Box, Button, Stack, Typography } from '@mui/material';
 import { PathEnum } from '@types';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
+import { SiteMark } from './SiteMark';
 
 const footerLinks = [
   { path: PathEnum.About, key: 'navigation.about' },
@@ -19,13 +20,18 @@ export const Footer = () => {
       <Stack
         direction={{ xs: 'column', sm: 'row' }}
         spacing={2}
-        sx={{ py: 3, borderTop: '1px solid', borderColor: 'divider', alignItems: { xs: 'flex-start', sm: 'baseline' } }}
+        sx={{ py: 3, borderTop: '1px solid', borderColor: 'divider', alignItems: { xs: 'flex-start', sm: 'center' } }}
       >
-        <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography sx={{ fontFamily: '"Newsreader", Georgia, serif', fontSize: '1.2rem' }}>Horațiu Țibrea</Typography>
-          <Typography variant="body2" color="text.secondary">
-            {t('footer.role')}
-          </Typography>
+        <Box sx={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 1.25 }}>
+          <SiteMark size={36} />
+          <Box sx={{ minWidth: 0 }}>
+            <Typography sx={{ fontFamily: '"Sora", "Segoe UI", sans-serif', fontSize: '1.05rem', fontWeight: 600, letterSpacing: '-0.03em' }}>
+              Horațiu Țibrea
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              {t('footer.role')}
+            </Typography>
+          </Box>
         </Box>
         <Stack component="nav" direction="row" useFlexGap aria-label={t('footer.navigation')} sx={{ flexWrap: 'wrap' }}>
           {footerLinks.map((link) => (

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Portfolio.Api.Data;
 using Portfolio.Api.DTOs.Portfolio;
+using Portfolio.Api.Models.Portfolio;
 using Portfolio.Api.Services.Portfolio;
 
 namespace Portfolio.Api.Tests;
@@ -39,6 +40,32 @@ public sealed class PortfolioContentServiceTests
         });
 
         Assert.Equal("developer-portfolio", saved.Slug);
+    }
+
+    [Fact]
+    public async Task SeedAddsMissingProjectsWithoutOverwritingEdits()
+    {
+        await using var context = await CreateContext();
+        context.Projects.Add(new Project
+        {
+            Title = "CampaignFlow Platform",
+            Slug = "campaignflow-platform",
+            ShortDescription = "Edited summary",
+            RepositoryUrl = "https://github.com/example/edited",
+            IsPublished = true,
+        });
+        await context.SaveChangesAsync();
+
+        await PortfolioContentService.SeedPublishedCatalogAsync(context);
+        await PortfolioContentService.SeedPublishedCatalogAsync(context);
+
+        var projects = await context.Projects.OrderBy(item => item.DisplayOrder).ToListAsync();
+        Assert.Equal(6, projects.Count);
+        var edited = projects.Single(item => item.Slug == "campaignflow-platform");
+        Assert.Equal("Edited summary", edited.ShortDescription);
+        Assert.Equal("https://github.com/example/edited", edited.RepositoryUrl);
+        var scheduling = projects.Single(item => item.Slug == "resource-room-scheduling");
+        Assert.Equal("https://github.com/horatiutibrea/resource-room-scheduling", scheduling.RepositoryUrl);
     }
 
     private static async Task<DataContext> CreateContext()

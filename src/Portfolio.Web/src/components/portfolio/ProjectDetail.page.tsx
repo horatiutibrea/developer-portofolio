@@ -38,7 +38,7 @@ export const ProjectDetailPage = () => {
               {t('projects.featured')}
             </Typography>
           )}
-          <Typography component="h1" sx={{ fontSize: { xs: '2.4rem', md: '3.2rem' }, fontWeight: 500, lineHeight: 1.1, my: 1.5 }}>
+          <Typography component="h1" variant="h1" sx={{ fontSize: { xs: '2.4rem', md: '3.2rem' }, fontWeight: 600, lineHeight: 1.12, my: 1.5 }}>
             {project.title}
           </Typography>
           <Stack spacing={2} sx={{ mb: 4 }}>

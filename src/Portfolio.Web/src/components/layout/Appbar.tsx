@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router';
 import { useState } from 'react';
+import { SiteMark } from './SiteMark';
 
 const publicLinks = [
   { path: PathEnum.Home, key: 'navigation.home' },
@@ -57,14 +58,28 @@ export const AppBar = () => {
           component="button"
           type="button"
           onClick={() => goTo(PathEnum.Home)}
-          sx={{ border: 0, p: 0, bgcolor: 'transparent', color: 'text.primary', cursor: 'pointer', minWidth: 0, flex: '1 1 auto', textAlign: 'left' }}
+          sx={{
+            border: 0,
+            p: 0,
+            bgcolor: 'transparent',
+            color: 'text.primary',
+            cursor: 'pointer',
+            minWidth: 0,
+            flex: '1 1 auto',
+            textAlign: 'left',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1.25,
+          }}
         >
+          <SiteMark size={34} />
           <Typography
             sx={{
-              fontFamily: '"Newsreader", Georgia, serif',
-              fontSize: { xs: '1.15rem', sm: '1.35rem' },
-              fontWeight: 500,
-              lineHeight: 1,
+              fontFamily: '"Sora", "Segoe UI", sans-serif',
+              fontSize: { xs: '0.98rem', sm: '1.15rem' },
+              fontWeight: 600,
+              letterSpacing: '-0.03em',
+              lineHeight: 1.1,
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               whiteSpace: 'nowrap',

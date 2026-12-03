@@ -1,8 +1,8 @@
 import { alpha, createTheme } from '@mui/material/styles';
 import { useRootSelector } from '@store';
 
-const serif = '"Newsreader", Georgia, "Times New Roman", serif';
-const sans = '"Source Sans 3", "Segoe UI", sans-serif';
+const display = '"Sora", "Segoe UI", sans-serif';
+const sans = '"Manrope", "Segoe UI", sans-serif';
 
 export const useCustomTheme = () => {
   const themeMode = useRootSelector((state) => state.app.theme.themeMode);
@@ -43,12 +43,12 @@ export const useCustomTheme = () => {
     shape: { borderRadius: 14 },
     typography: {
       fontFamily: sans,
-      h1: { fontFamily: serif, fontWeight: 500, letterSpacing: '-0.02em' },
-      h2: { fontFamily: serif, fontWeight: 500, letterSpacing: '-0.02em' },
-      h3: { fontFamily: serif, fontWeight: 500, letterSpacing: '-0.02em' },
-      h4: { fontFamily: serif, fontWeight: 500 },
-      h5: { fontFamily: serif, fontWeight: 500 },
-      h6: { fontFamily: serif, fontWeight: 500 },
+      h1: { fontFamily: display, fontWeight: 600, letterSpacing: '-0.035em', lineHeight: 1.08 },
+      h2: { fontFamily: display, fontWeight: 600, letterSpacing: '-0.03em', lineHeight: 1.12 },
+      h3: { fontFamily: display, fontWeight: 600, letterSpacing: '-0.03em', lineHeight: 1.15 },
+      h4: { fontFamily: display, fontWeight: 600, letterSpacing: '-0.02em' },
+      h5: { fontFamily: display, fontWeight: 600, letterSpacing: '-0.02em' },
+      h6: { fontFamily: display, fontWeight: 600, letterSpacing: '-0.02em' },
       button: { fontFamily: sans, fontWeight: 600, letterSpacing: 0, textTransform: 'none' },
     },
     shadows: [

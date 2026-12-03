@@ -153,39 +153,89 @@ public class PortfolioContentService(DataContext dataContext)
 
     public static async Task SeedPublishedCatalogAsync(DataContext context)
     {
-        if (!context.Database.IsRelational())
-            return;
-        if (await context.Projects.AnyAsync() || await context.Technologies.AnyAsync())
-            return;
-
-        var names = new[] { ".NET", "C#", "React", "TypeScript", "REST APIs", "PostgreSQL", "Docker", "Linux", "CI/CD" };
-        var technologies = names.Select((name, index) => new Technology
+        var technologies = await context.Technologies.ToListAsync();
+        var byName = technologies.ToDictionary(item => item.Name, StringComparer.OrdinalIgnoreCase);
+        var nextOrder = technologies.Count == 0 ? 0 : technologies.Max(item => item.DisplayOrder) + 1;
+        foreach (var name in CatalogTechnologyNames)
         {
-            Name = name,
-            Category = "Stack",
-            DisplayOrder = index,
-            IsVisible = true,
-        }).ToList();
-        context.Technologies.AddRange(technologies);
-        var project = new Project
-        {
-            Title = "Developer Portfolio",
-            Slug = "developer-portfolio",
-            ShortDescription = "A full-stack portfolio platform built to present projects, experience and technical work.",
-            Description = "This website is developed as an end-to-end application, with a React and TypeScript interface, "
-                + "a .NET API and PostgreSQL persistence, prepared for Linux deployment.",
-            IsFeatured = true,
-            IsPublished = true,
-        };
-        context.Projects.Add(project);
-        await context.SaveChangesAsync();
-        foreach (var name in new[] { ".NET", "React", "TypeScript", "PostgreSQL", "Linux" })
-        {
-            var technology = technologies.Single(item => item.Name == name);
-            project.ProjectTechnologies.Add(new ProjectTechnology { TechnologyId = technology.Id });
+            if (byName.ContainsKey(name))
+                continue;
+            var technology = new Technology { Name = name, Category = "Stack", DisplayOrder = nextOrder++, IsVisible = true };
+            context.Technologies.Add(technology);
+            byName[name] = technology;
         }
+
         await context.SaveChangesAsync();
+        var existingSlugs = await context.Projects.Select(item => item.Slug).ToListAsync();
+        var slugs = existingSlugs.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        foreach (var item in CatalogProjects)
+        {
+            if (!slugs.Add(item.Slug))
+                continue;
+            var project = new Project
+            {
+                Title = item.Title,
+                Slug = item.Slug,
+                ShortDescription = item.ShortDescription,
+                Description = item.Description,
+                RepositoryUrl = item.RepositoryUrl,
+                DisplayOrder = item.DisplayOrder,
+                IsFeatured = true,
+                IsPublished = true,
+            };
+            context.Projects.Add(project);
+            await context.SaveChangesAsync();
+            foreach (var name in item.Technologies)
+            {
+                if (byName.TryGetValue(name, out var technology))
+                    project.ProjectTechnologies.Add(new ProjectTechnology { TechnologyId = technology.Id });
+            }
+
+            await context.SaveChangesAsync();
+        }
     }
+
+    private static readonly string[] CatalogTechnologyNames =
+    [
+        ".NET", "C#", "React", "TypeScript", "REST APIs", "PostgreSQL", "Docker", "Linux", "CI/CD", "SQL Server", "Hangfire", "MediatR", "MUI",
+    ];
+
+    private static readonly CatalogProject[] CatalogProjects =
+    [
+        new("Developer Portfolio", "developer-portfolio",
+            "A full-stack portfolio platform built to present projects, experience and technical work.",
+            "This website is developed as an end-to-end application, with a React and TypeScript interface, a .NET API and PostgreSQL persistence, prepared for Linux deployment.",
+            null, 0, [".NET", "React", "TypeScript", "PostgreSQL", "Linux"]),
+        new("CampaignFlow Platform", "campaignflow-platform",
+            "A secure platform for bulk communication campaigns, background jobs and operational monitoring.",
+            "CampaignFlow separates a React client from an ASP.NET Core API. Campaigns, templates and recipients are stored in SQL Server, while Hangfire runs scheduled delivery and retention work.\n\nMail, document storage and telemetry stay behind configuration switches. The published edition ships with demo settings and fictitious recipient data.\n\nCampaign preview, scheduling, retry and delivery status.\n\nRole-based access, antiforgery, rate limiting, audit records and health checks.\n\nOptional background jobs for delivery and retention.",
+            "https://github.com/horatiutibrea/campaignflow-platform", 1, [".NET", "C#", "React", "TypeScript", "SQL Server", "Hangfire"]),
+        new("Global Admissions Portal", "global-admissions-portal",
+            "An admissions portal for candidate applications, document review, committees and payment validation.",
+            "The portal follows a candidate from registration through document upload, committee review, a ministry decision and payment confirmation. The API uses Entity Framework Core and MediatR, and the client is available in English, Romanian and French.\n\nUploaded files stay in a local demo folder. Payment and mail providers remain disabled until a local secret is supplied.\n\nCandidate accounts, catalogues and study options.\n\nDocument validation, committee corrections and ministry batches.\n\nPayment-proof review and role-based administration.",
+            "https://github.com/horatiutibrea/global-admissions-portal", 2, [".NET", "C#", "React", "TypeScript", "SQL Server", "MediatR"]),
+        new("Travel & Delegation Workflow", "travel-delegation-workflow",
+            "A multi-stage travel request system with document generation and schedule checks.",
+            "Employees submit a travel request, approvers move it through configurable stages, and the API generates the PDF and Excel paperwork. Schedule checks are isolated behind an integration service so the demo does not call an external system.\n\nDestinations, expense types and approval flows are maintained as reference data.\n\nConfigurable approval stages and delegation requests.\n\nPDF and Excel document generation.\n\nBackground e-mail processing and an audit trail.",
+            "https://github.com/horatiutibrea/travel-delegation-workflow", 3, [".NET", "C#", "React", "TypeScript", "SQL Server", "MediatR"]),
+        new("Leave Management Platform", "leave-management-platform",
+            "Leave planning and administration with document generation, reporting and organizational workflows.",
+            "The platform records available, planned and completed leave against an organizational structure. Public-holiday rules feed the calculation, and administrators export leave forms and spreadsheets.\n\nThe demo seed uses fictitious employees. No production leave records are included.\n\nAvailable, planned and completed leave days.\n\nOrganizational structures and public-holiday rules.\n\nPDF requests, Excel reports and role-based access.",
+            "https://github.com/horatiutibrea/leave-management-platform", 4, [".NET", "C#", "React", "TypeScript", "SQL Server"]),
+        new("Resource & Room Scheduling Portal", "resource-room-scheduling",
+            "A scheduling portal for rooms, employees, time slots and organizational reporting.",
+            "Schedulers assign rooms and employees to configurable days and intervals. The API stores the organizational structure and exports booking reports to Excel.\n\nReminder e-mails are sent through a replaceable notification service. The published sample contains fictitious rooms and bookings.\n\nRoom and employee scheduling across days and intervals.\n\nOrganizational structures and administrative imports.\n\nExcel reports and role-based access.",
+            "https://github.com/horatiutibrea/resource-room-scheduling", 5, [".NET", "C#", "React", "TypeScript", "SQL Server", "MUI"]),
+    ];
+
+    private sealed record CatalogProject(
+        string Title,
+        string Slug,
+        string ShortDescription,
+        string Description,
+        string? RepositoryUrl,
+        int DisplayOrder,
+        string[] Technologies);
 
     private static ExperienceResponse MapExperience(Experience item) => new()
     {

@@ -25,7 +25,7 @@ export const SectionTitle = ({
         {eyebrow}
       </Typography>
     )}
-    <Typography component="h2" variant="h3" sx={{ fontWeight: 500, fontSize: { xs: '2.15rem', md: '2.8rem' }, lineHeight: 1.12 }}>
+    <Typography component="h2" variant="h3" sx={{ fontWeight: 600, fontSize: { xs: '2rem', md: '2.6rem' }, lineHeight: 1.15, letterSpacing: '-0.03em' }}>
       {title}
     </Typography>
     {description && (

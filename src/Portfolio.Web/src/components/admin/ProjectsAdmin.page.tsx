@@ -20,6 +20,7 @@ export const ProjectsAdminPage = () => {
   const [technologies, setTechnologies] = useState<TechnologyRecord[]>([]);
   const [draft, setDraft] = useState<ProjectInput | null>(null);
   const [editingId, setEditingId] = useState<number | undefined>();
+  const [saveError, setSaveError] = useState(false);
 
   const reload = () => Promise.all([loadManagedProjects(), loadManagedTechnologies()])
     .then(([projectItems, technologyItems]) => {
@@ -30,6 +31,7 @@ export const ProjectsAdminPage = () => {
   useEffect(() => { reload(); }, []);
 
   const open = (item?: ProjectRecord) => {
+    setSaveError(false);
     setEditingId(item?.id);
     setDraft(item ? {
       title: item.title,
@@ -48,13 +50,19 @@ export const ProjectsAdminPage = () => {
 
   const save = async () => {
     if (!draft?.title.trim() || !draft.shortDescription.trim()) return;
-    await saveProject({
-      ...draft,
-      description: draft.description || null,
-      imageUrl: draft.imageUrl || null,
-      repositoryUrl: draft.repositoryUrl || null,
-      liveUrl: draft.liveUrl || null,
-    }, editingId);
+    setSaveError(false);
+    try {
+      await saveProject({
+        ...draft,
+        description: draft.description || null,
+        imageUrl: draft.imageUrl || null,
+        repositoryUrl: draft.repositoryUrl || null,
+        liveUrl: draft.liveUrl || null,
+      }, editingId);
+    } catch {
+      setSaveError(true);
+      return;
+    }
     setDraft(null);
     await reload();
   };
@@ -72,7 +80,7 @@ export const ProjectsAdminPage = () => {
         <Button variant="contained" startIcon={<Icon>add</Icon>} onClick={() => open()}>{t('contentAdmin.add')}</Button>
       </Stack>
       <AdminTable
-        columns={[t('contentAdmin.title'), t('contentAdmin.technologies'), t('contentAdmin.status')]}
+        columns={[t('contentAdmin.title'), t('contentAdmin.github'), t('contentAdmin.status')]}
         empty={t('contentAdmin.emptyProjects')}
         rows={items.map((item) => ({
           id: item.id,
@@ -80,12 +88,12 @@ export const ProjectsAdminPage = () => {
           onDelete: () => remove(item.id),
           cells: [
             item.title,
-            item.technologies.join(', ') || item.slug,
+            item.repositoryUrl?.replace(/^https?:\/\/(www\.)?github\.com\//, '') || '—',
             item.isPublished ? t('contentAdmin.published') : t('contentAdmin.draft'),
           ],
         }))}
       />
-      <Dialog open={draft !== null} onClose={() => setDraft(null)} fullWidth maxWidth="sm">
+      <Dialog open={draft !== null} onClose={() => setDraft(null)} fullWidth maxWidth="md">
         <DialogTitle>{editingId ? t('contentAdmin.edit') : t('contentAdmin.add')}</DialogTitle>
         {draft && (
           <DialogContent>
@@ -95,6 +103,16 @@ export const ProjectsAdminPage = () => {
                 label={t('contentAdmin.title')}
                 value={draft.title}
                 onChange={(value) => setDraft({ ...draft, title: value })}
+              />
+              <AdminTextField
+                label={t('contentAdmin.repositoryUrl')}
+                value={draft.repositoryUrl ?? ''}
+                onChange={(value) => setDraft({ ...draft, repositoryUrl: value })}
+              />
+              <AdminTextField
+                label={t('contentAdmin.liveUrl')}
+                value={draft.liveUrl ?? ''}
+                onChange={(value) => setDraft({ ...draft, liveUrl: value })}
               />
               <AdminTextField
                 label={t('contentAdmin.slug')}
@@ -112,16 +130,6 @@ export const ProjectsAdminPage = () => {
                 label={t('contentAdmin.description')}
                 value={draft.description ?? ''}
                 onChange={(value) => setDraft({ ...draft, description: value })}
-              />
-              <AdminTextField
-                label={t('contentAdmin.repositoryUrl')}
-                value={draft.repositoryUrl ?? ''}
-                onChange={(value) => setDraft({ ...draft, repositoryUrl: value })}
-              />
-              <AdminTextField
-                label={t('contentAdmin.liveUrl')}
-                value={draft.liveUrl ?? ''}
-                onChange={(value) => setDraft({ ...draft, liveUrl: value })}
               />
               <AdminTextField
                 label={t('contentAdmin.imageUrl')}
@@ -158,6 +166,7 @@ export const ProjectsAdminPage = () => {
                 checked={draft.isPublished}
                 onChange={(checked) => setDraft({ ...draft, isPublished: checked })}
               />
+              {saveError && <Typography color="error">{t('contentAdmin.saveFailed')}</Typography>}
             </Stack>
           </DialogContent>
         )}
